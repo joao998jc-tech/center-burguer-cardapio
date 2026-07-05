@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Center Burguer | Cardápio Digital</title>
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --preto: #0d0c0b;
+    --preto-2: #17140f;
+    --preto-3: #201b13;
+    --dourado: #d9b56c;
+    --dourado-claro: #f0dba8;
+    --vermelho: #b3282d;
+    --vermelho-escuro: #7a1a1e;
+    --creme: #f4ecd8;
+    --branco: #ffffff;
+    --cinza: #7a756b;
+    --verde: #26c95c;
+    --acai: #6b2a9e;
+    --acai-2: #8b3fc2;
+    --acai-deep: #341254;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--preto);
+    color: var(--creme);
+    font-family: 'Poppins', sans-serif;
+    padding-bottom: 40px;
+  }
+
+  h1, h2, h3, .titulo-stencil{
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  button{ font-family: 'Poppins', sans-serif; }
+
+  /* ===== HEADER ===== */
+  header{
+    background: radial-gradient(circle at 50% 0%, #221d16 0%, var(--preto) 70%);
+    border-bottom: 3px solid var(--vermelho);
+    padding: 28px 16px 22px;
+    text-align: center;
+    position: relative;
+  }
+
+  header .logo{
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--dourado);
+    box-shadow: 0 0 0 4px var(--preto-2), 0 0 18px rgba(217,181,108,0.35);
+  }
+
+  header h1{
+    margin-top: 14px;
+    font-size: 2.4rem;
+    color: var(--dourado-claro);
+    text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  }
+
+  header h1 span{
+    color: var(--vermelho);
+    display: block;
+    font-size: 1.6rem;
+  }
+
+  header .slogan{
+    margin-top: 6px;
+    font-size: 0.85rem;
+    color: var(--creme);
+    background: var(--vermelho);
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .status-pill{
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--creme);
+    background: rgba(244,236,216,0.08);
+    border: 1px solid rgba(244,236,216,0.25);
+    border-radius: 20px;
+    padding: 6px 14px;
+  }
+
+  .status-pill .dot{
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--verde);
+    box-shadow: 0 0 0 3px rgba(38,201,92,0.25);
+  }
+
+  .status-pill.fechado .dot{
+    background: var(--vermelho);
+    box-shadow: 0 0 0 3px rgba(179,40,45,0.25);
+  }
+
+  header .info{
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--cinza);
+    line-height: 1.6;
+  }
+
+  header .info strong{ color: var(--dourado); }
+
+  header .taxa-entrega{
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--dourado);
+  }
+
+  .btn-whats{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    background: linear-gradient(180deg, #26c95c, #1fa94d);
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  /* ===== PROMO BANNER ===== */
+  .promo-banner{
+    display: none;
+    background: repeating-linear-gradient(-45deg, rgba(0,0,0,0.15) 0 14px, transparent 14px 28px), linear-gradient(100deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+    padding: 14px 18px;
+    text-align: center;
+  }
+
+  .promo-banner.show{ display: block; }
+
+  .promo-banner .titulo{
+    font-family: 'Anton', sans-serif;
+    color: #fff;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+  }
+
+  .promo-banner .desc{
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.85);
+    margin-top: 2px;
+  }
+
+  /* ===== NAV DE CATEGORIAS ===== */
+  nav.categorias{
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--preto-2);
+    border-bottom: 2px solid var(--vermelho);
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 10px 12px;
+    gap: 8px;
+    scrollbar-width: none;
+  }
+
+  nav.categorias::-webkit-scrollbar{
+    display: none;
+  }
+
+  nav.categorias button{
+    color: var(--creme);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border: 1px solid var(--dourado);
+    border-radius: 20px;
+    flex-shrink: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  nav.categorias button:hover,
+  nav.categorias button:focus{
+    border-color: var(--vermelho);
+    color: #fff;
+  }
+
+  nav.categorias button.ativa{
+    background: var(--vermelho);
+    border-color: var(--vermelho);
+    color: #fff;
+  }
+
+  /* ===== SEÇÕES ===== */
+  main{
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 14px;
+  }
+
+  section.categoria{
+    padding-top: 28px;
+    scroll-margin-top: 64px;
+    display: none;
+  }
+
+  section.categoria.ativa{
+    display: block;
+  }
+
+  section.categoria h2{
+    color: var(--dourado-claro);
+    font-size: 1.5rem;
+    border-left: 5px solid var(--vermelho);
+    padding-left: 12px;
+    margin-bottom: 4px;
+  }
+
+  section.categoria .obs-categoria{
+    font-size: 0.75rem;
+    color: var(--cinza);
+    margin-bottom: 14px;
+    padding-left: 17px;
+  }
+
+  .item{
+    background: var(--preto-2);
+    border: 1px solid #2a2419;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .item .nome{
+    font-weight: 600;
+    color: var(--branco);
+    font-size: 1rem;
+  }
+
+  .item .desc{
+    font-size: 0.8rem;
+    color: var(--cinza);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .item .sub{
+    font-size: 0.72rem;
+    color: var(--dourado);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .item .tag{
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--vermelho-escuro);
+    background: var(--dourado-claro);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+
+  .item .tag.ficticio{
+    background: transparent;
+    border: 1px dashed var(--vermelho);
+    color: var(--vermelho);
+  }
+
+  .item .tag.esgotado{
+    background: #444;
+    color: #ccc;
+  }
+
+  .item .preco{
+    flex-shrink: 0;
+    font-family: 'Anton', sans-serif;
+    color: var(--dourado);
+    font-size: 1.05rem;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  /* ===== AÇAÍ — TEMA ROXO ===== */
+  #acai .item{
+    background: linear-gradient(160deg, var(--acai-2) 0%, var(--acai) 55%, var(--acai-deep) 100%);
+    border-color: rgba(244,236,216,0.2);
+  }
+
+  #acai .item .nome{ color: #fff; }
+  #acai .item .desc{ color: rgba(244,236,216,0.75); }
+  #acai .item .preco{ color: var(--dourado-claro); }
+  #acai h2{ border-left-color: var(--acai-2); }
+  #acai .obs-categoria{ color: #c9a3e6; }
+
+  /* ===== RODAPÉ ===== */
+  footer{
+    text-align: center;
+    margin-top: 40px;
+    padding: 24px 16px;
+    border-top: 2px solid var(--vermelho);
+  }
+
+  footer .titulo-stencil{
+    color: var(--dourado-claro);
+    font-size: 1.3rem;
+  }
+
+  footer p{
+    font-size: 0.75rem;
+    color: var(--cinza);
+    margin-top: 8px;
+  }
+
+  footer .aviso{
+    margin-top: 14px;
+    font-size: 0.68rem;
+    color: var(--vermelho);
+    border: 1px dashed var(--vermelho);
+    padding: 8px 12px;
+    border-radius: 8px;
+    display: inline-block;
+  }
+
+  .btn-lojista{
+    margin-top: 16px;
+    background: none;
+    border: 1px solid var(--cinza);
+    color: var(--cinza);
+    font-size: 0.72rem;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+  }
+
+  .btn-lojista:hover{ border-color: var(--dourado); color: var(--dourado); }
+
+  /* ===== MODAIS (ADMIN) ===== */
+  .modal-overlay{
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 200;
+    display: flex; align-items: flex-end; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  .modal-overlay.open{ opacity: 1; pointer-events: auto; }
+
+  @media (min-width: 640px){
+    .modal-overlay{ align-items: center; }
+  }
+
+  .modal{
+    background: var(--preto-2);
+    color: var(--creme);
+    width: 100%; max-width: 480px; max-height: 88vh; overflow-y: auto;
+    border-radius: 18px 18px 0 0;
+    border: 1px solid var(--dourado);
+    transform: translateY(24px);
+    transition: transform 0.25s;
+  }
+
+  .modal-overlay.open .modal{ transform: translateY(0); }
+
+  @media (min-width: 640px){
+    .modal{ border-radius: 14px; }
+  }
+
+  .modal-header{
+    position: sticky; top: 0;
+    background: var(--preto-2);
+    padding: 16px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid #2a2419;
+  }
+
+  .modal-header h3{
+    margin: 0; font-size: 1.1rem; color: var(--dourado-claro);
+    font-family: 'Anton', sans-serif; letter-spacing: 0.5px;
+  }
+
+  .modal-close{
+    background: none; border: none; font-size: 1.5rem; color: var(--creme);
+    cursor: pointer; line-height: 1;
+  }
+
+  .modal-body{ padding: 18px; }
+
+  .field-label{
+    display: block; font-size: 0.85rem; font-weight: 600;
+    color: var(--dourado); margin: 16px 0 6px;
+  }
+
+  .field-label:first-child{ margin-top: 0; }
+
+  .field-input{
+    width: 100%;
+    background: var(--preto);
+    border: 1px solid #2a2419;
+    color: var(--creme);
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .btn-primary{
+    width: 100%;
+    background: var(--vermelho);
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-top: 16px;
+  }
+
+  .btn-secondary{
+    width: 100%;
+    background: none;
+    border: 1px solid var(--cinza);
+    color: var(--cinza);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .note{ font-size: 0.75rem; color: var(--cinza); margin-top: 8px; }
+
+  .switch-row{
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0; border-top: 1px solid #2a2419;
+  }
+  .switch-row:first-child{ border-top: none; }
+
+  .switch{ position: relative; width: 42px; height: 24px; flex: none; }
+  .switch input{ opacity: 0; width: 0; height: 0; }
+  .switch .slider{
+    position: absolute; inset: 0; background: #2a2419; border-radius: 20px;
+    cursor: pointer; transition: 0.2s;
+  }
+  .switch .slider::before{
+    content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+    background: #fff; border-radius: 50%; transition: 0.2s;
+  }
+  .switch input:checked + .slider{ background: var(--verde); }
+  .switch input:checked + .slider::before{ transform: translateX(18px); }
+
+  .admin-group-title{
+    font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+    color: var(--dourado); margin: 18px 0 6px; letter-spacing: 0.05em;
+  }
+  .admin-group-title:first-child{ margin-top: 0; }
+
+  .admin-price-row{
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 8px 0; border-top: 1px solid #2a2419;
+  }
+  .admin-price-row:first-child{ border-top: none; }
+  .admin-price-row .nm{ font-size: 0.85rem; flex: 1; }
+  .admin-price-row input{
+    width: 84px; text-align: right;
+    background: var(--preto); border: 1px solid #2a2419; color: var(--creme);
+    border-radius: 6px; padding: 6px 8px; font-size: 0.85rem;
+  }
+
+  .toast{
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: var(--dourado-claro); color: #1a1310; padding: 10px 18px; border-radius: 10px;
+    font-size: 0.85rem; font-weight: 700; z-index: 300;
+    opacity: 0; pointer-events: none; transition: all 0.25s;
+  }
+  .toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo" src="assets/logo.png" alt="Logo Center Burguer">
+  <h1>CENTER<span>BURGUER</span></h1>
+  <div class="slogan">O ponto de encontro de Sarapuí para comer bem!</div>
+  <div><span class="status-pill" id="statusPill"><span class="dot"></span><span id="statusText">Verificando...</span></span></div>
+  <div class="info">
+    <strong>Horário:</strong> Quarta a Domingo, das 17h às 23h<br>
+    <strong>Endereço:</strong> Rua Coronel Ernesto Piedade, 346 — Sarapuí/SP
+  </div>
+  <div class="taxa-entrega" id="taxaEntregaInfo"></div>
+  <a class="btn-whats" href="https://wa.me/5515997851062" target="_blank" rel="noopener">
+    📲 Peça pelo WhatsApp
+  </a>
+</header>
+
+<div class="promo-banner" id="promoBanner">
+  <div class="titulo" id="promoTitulo"></div>
+  <div class="desc" id="promoDesc"></div>
+</div>
+
+<nav class="categorias" id="navCategorias"></nav>
+
+<main id="main"></main>
+
+<footer>
+  <div class="titulo-stencil">CENTER BURGUER</div>
+  <p>Desde 2020 — Rua Coronel Ernesto Piedade, 346, Sarapuí/SP</p>
+  <p>Quarta a Domingo, das 17h às 23h · @centerburguer2020</p>
+  <div class="aviso">Página de teste — preços marcados como "valor fictício" ainda serão confirmados com o cliente.</div>
+  <br>
+  <button type="button" class="btn-lojista" onclick="openAdminLogin()">🔒 Área do lojista</button>
+</footer>
+
+<!-- MODAL: LOGIN ADMIN -->
+<div class="modal-overlay" id="modal-admin-login" onclick="if(event.target===this) closeModal('admin-login')">
+  <div class="modal">
+    <div class="modal-header"><h3>Área do lojista</h3><button class="modal-close" onclick="closeModal('admin-login')">✕</button></div>
+    <div class="modal-body">
+      <label class="field-label">Senha de acesso</label>
+      <input class="field-input" id="adminSenha" type="password" placeholder="Digite a senha">
+      <button type="button" class="btn-primary" onclick="tentarLoginAdmin()">Entrar</button>
+      <p class="note">Senha de acesso ao painel administrativo do Center Burguer.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PAINEL ADMIN -->
+<div class="modal-overlay" id="modal-admin-painel" onclick="if(event.target===this) closeModal('admin-painel')">
+  <div class="modal">
+    <div class="modal-header"><h3>Painel do lojista</h3><button class="modal-close" onclick="closeModal('admin-painel')">✕</button></div>
+    <div class="modal-body">
+
+      <div class="admin-group-title">Status da loja</div>
+      <div class="switch-row">
+        <span>Pausar loja manualmente</span>
+        <label class="switch"><input type="checkbox" id="adminPausa" onchange="salvarEstado()"><span class="slider"></span></label>
+      </div>
+      <input class="field-input" id="adminPausaMsg" placeholder="Mensagem de pausa (ex: Voltamos às 18h)" oninput="salvarEstado()" style="margin-top:8px;">
+
+      <div class="admin-group-title">Taxa de entrega</div>
+      <input class="field-input" id="adminTaxaEntrega" type="number" step="0.01" min="0" placeholder="Ex: 6,00" oninput="salvarEstado()">
+
+      <div class="admin-group-title">Banner de promoção</div>
+      <div class="switch-row">
+        <span>Exibir banner no topo</span>
+        <label class="switch"><input type="checkbox" id="adminPromoAtiva" onchange="salvarEstado()"><span class="slider"></span></label>
+      </div>
+      <label class="field-label">Título</label>
+      <input class="field-input" id="adminPromoTitulo" oninput="salvarEstado()">
+      <label class="field-label">Descrição</label>
+      <input class="field-input" id="adminPromoDesc" oninput="salvarEstado()">
+
+      <div class="admin-group-title">Editar preços</div>
+      <div id="adminPrecosList"></div>
+
+      <button type="button" class="btn-secondary" onclick="sairAdmin()">Sair do modo lojista</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─────────────────────────────────────────────────────────────
+// CONFIG
+const WHATS = "5515997851062";
+const ADMIN_SENHA = "centerburguer2020";
+
+// ─────────────────────────────────────────────────────────────
+// DADOS DO CARDÁPIO
+const DATA = [
+  { id:"mais-pedidos", name:"Mais Pedidos", items:[
+    {ref:"trad-x-salada"},
+    {ref:"hotdog-dogao"},
+    {ref:"gourmet-classic"},
+    {ref:"acai-300"},
+    {ref:"beb-refri-lata"},
+    {ref:"trad-x-burguer"}
+  ]},
+
+  { id:"especiais", name:"Especiais", items:[
+    {id:"esp-copa2026", name:"Especial Copa 2026 — Hexaburguer + Batata", desc:"Pão de brioche, maionese especial verde, 3 smash 90g, queijo cheddar, bacon em tiras, fatias de picles, anéis de cebola.", price:50},
+    {id:"esp-tabua1", name:"Tábua 1", desc:"Contra filé com cebola, dadinho com pedaços de bacon, polenta, calabresa com cebola.", price:120},
+    {id:"esp-tabua2", name:"Tábua 2", desc:"Frango em tiras, calabresa com cebola, onion rings, batata palito.", price:90}
+  ]},
+
+  { id:"gourmet", name:"Lanches Gourmet", items:[
+    {id:"gourmet-crisp", name:"Crisp Burguer + 100g Batata", desc:"Pão, maionese verde, hambúrguer 130g, catupiry, bacon em cubos e cebola crisp.", price:38},
+    {id:"gourmet-junior", name:"Junior + 100g Batata", desc:"Pão brioche, hambúrguer 130g, queijo Polenghi, 100g de batata frita.", price:30},
+    {id:"gourmet-chicken-supreme", name:"Chicken Supreme + Batata 100g", desc:"Pão brioche, maionese verde, hambúrguer de frango caseiro 150g, queijo prato, molho especial, cebola roxa, tomate, alface crespa.", price:35},
+    {id:"gourmet-chicken-cheddar", name:"Chicken Cheddar + 100g Batata", desc:"Pão brioche, molho verde, hambúrguer caseiro de frango 150g, queijo Polenghi, bacon em tiras e cheddar cremoso.", price:38},
+    {id:"gourmet-chicken-classic", name:"Chicken Classic + 100g Batata", desc:"Pão brioche, hambúrguer caseiro de frango 150g, queijo Polenghi, bacon em fatia, molho especial, cebola roxa, tomate e alface americano.", price:37},
+    {id:"gourmet-classic", name:"Classic + 100g de Batata", desc:"Pão brioche, maionese verde, hambúrguer 130g, queijo Polenghi cheddar, bacon em tiras, molho especial, cebola roxa, tomate e alface americano.", price:37},
+    {id:"gourmet-cheddar", name:"Cheddar + 100g de Batata", desc:"Pão brioche, maionese verde, hambúrguer 130g, queijo Polenghi cheddar, cheddar cremoso, bacon em tiras e cebola caramelizada.", price:38},
+    {id:"gourmet-moda-casa", name:"Moda da Casa + 100g de Batata", desc:"Pão brioche, maionese verde, hambúrguer 130g, queijo mussarela, bacon em tiras, cebola caramelizada, molho especial, tomate e alface crespa.", price:38},
+    {id:"gourmet-double", name:"Doublé + 100g de Batata", desc:"Pão brioche, maionese verde, 2 hambúrgueres de 130g, queijo Polenghi cheddar, bacon em tiras, molho especial, cebola roxa, tomate e alface americano.", price:45}
+  ]},
+
+  { id:"smash", name:"Lanches Smash", items:[
+    {id:"smash-cheddar", name:"Smash Cheddar", desc:"Pão brioche, 2 hambúrgueres 90g, cheddar cremoso e bacon em fatias.", price:40},
+    {id:"smash-catupiry", name:"Smash Catupiry", desc:"Pão brioche, 2 smash de 90g, catupiry original, bacon e cebola caramelizada.", price:40},
+    {id:"smash-bbq", name:"Smash BBQ", desc:"Pão brioche, 2 smash de 90g, queijo Polenghi cheddar, molho BBQ, bacon em tiras, picles e cebola roxa.", price:40},
+    {id:"smash-suculento", name:"Smash Suculento", desc:"Pão brioche, 2 smash de 90g, queijo prato, bacon em tiras, cebola e tomate.", price:40},
+    {id:"smash-2queijos", name:"Smash 2 Queijos", desc:"Pão brioche, 2 smash de 90g, catupiry original, queijo Polenghi cheddar e tiras de bacon.", price:40}
+  ]},
+
+  { id:"tradicionais", name:"Lanches Tradicionais", items:[
+    {id:"trad-x-burguer", name:"X-Burguer", desc:"Pão, maionese caseira, hambúrguer 120g, queijo prato e batata palha.", price:17},
+    {id:"trad-x-salada", name:"X-Salada", desc:"Pão, maionese caseira, hambúrguer 120g, queijo prato, presunto, tomate e alface.", price:18},
+    {id:"trad-x-milho", name:"X-Milho", desc:"Pão, maionese caseira, hambúrguer 120g, queijo prato, milho, tomate e alface.", price:18},
+    {id:"trad-x-egg", name:"X-Egg", desc:"Pão, maionese caseira, hambúrguer 120g, ovo, queijo prato, batata palha, tomate e alface.", price:22},
+    {id:"trad-x-calabresa", name:"X-Calabresa", desc:"Pão, maionese caseira, hambúrguer 120g, queijo prato, calabresa, tomate e alface.", price:24},
+    {id:"trad-x-bacon", name:"X-Bacon", desc:"Pão, maionese caseira, hambúrguer 120g, queijo prato, presunto, bacon, tomate e alface.", price:25},
+    {id:"trad-x-brocolis-trad", name:"X-Brócolis Tradicional", desc:"Pão, maionese caseira, hambúrguer 120g, queijo prato, brócolis, bacon em cubos, cheddar e alface.", price:30},
+    {id:"trad-x-brocolis-veg", name:"X-Brócolis Vegetariano", desc:"Pão, maionese caseira, brócolis, palmito, milho, tomate, cheddar, catupiry, queijo prato e alface.", price:28},
+    {id:"trad-x-egg-calabresa", name:"X-Egg Calabresa", desc:"Pão, maionese caseira, hambúrguer 120g, queijo prato, ovo, calabresa, tomate e alface.", price:27},
+    {id:"trad-x-egg-bacon", name:"X-Egg Bacon", desc:"Pão, maionese caseira, hambúrguer 120g, ovo, bacon, queijo prato, batata palha, tomate e alface.", price:27},
+    {id:"trad-x-frango", name:"X-Frango", desc:"Pão, maionese caseira, frango em cubos, tomate, cheddar, queijo prato e alface.", price:30},
+    {id:"trad-x-churrasquinho", name:"X-Churrasquinho", desc:"Pão, maionese caseira, patinho 200g, tomate em cubos e queijo mussarela.", price:30},
+    {id:"trad-x-calabacon", name:"X-Calabacon", desc:"Pão, maionese caseira, hambúrguer 120g, queijo prato, bacon, calabresa, presunto, tomate e alface.", price:27},
+    {id:"trad-x-tudo", name:"X-Tudo", desc:"Pão, maionese caseira, hambúrguer 120g, queijo prato, ovo, calabresa, bacon, presunto, batata palha, tomate e alface.", price:32}
+  ]},
+
+  { id:"hotdogs", name:"Hot Dog's", items:[
+    {id:"hotdog-dogao", name:"Dogão", desc:"Pão, 2 salsichas, maionese caseira, tomate, batata palha, ketchup e mostarda.", price:16},
+    {id:"hotdog-bacon", name:"Dog Bacon", desc:"Pão, maionese caseira, 2 salsichas, bacon, tomate, batata palha, ketchup e mostarda.", price:20},
+    {id:"hotdog-calabresa", name:"Dog Calabresa", desc:"Pão, maionese caseira, 2 salsichas, calabresa, tomate, batata palha, ketchup e mostarda.", price:20},
+    {id:"hotdog-calabacon", name:"Dog Calabacon", desc:"Pão, maionese caseira, 2 salsichas, calabresa, bacon, tomate, batata palha, ketchup e mostarda.", price:24}
+  ]},
+
+  { id:"porcoes", name:"Porções", items:[
+    {id:"porc-frango-tiras", name:"Frango em Tiras", desc:"400g", price:30},
+    {id:"porc-dadinho-bacon", name:"Dadinho de Batata com Bacon", desc:"Batata com bacon frito, 500g", price:30},
+    {id:"porc-contra-file", name:"Contra Filé Acebolado", desc:"400g", price:50},
+    {id:"porc-batata-simples-250", name:"Batata Simples", desc:"250g, McCain", price:20},
+    {id:"porc-batata-simples-500", name:"Batata Simples", desc:"500g, McCain", price:40},
+    {id:"porc-batata-cheddar-bacon-250", name:"Batata com Cheddar e Bacon", desc:"250g, McCain", price:25},
+    {id:"porc-batata-cheddar-bacon-500", name:"Batata com Cheddar e Bacon", desc:"500g, McCain", price:50},
+    {id:"porc-onion-200", name:"Onion Rings", desc:"200g", price:18},
+    {id:"porc-onion-400", name:"Onion Rings", desc:"400g", price:36},
+    {id:"porc-mandioca", name:"Mandioca", desc:"500g", price:25},
+    {id:"porc-polenta", name:"Polenta", desc:"500g", price:25},
+    {id:"porc-calabresa-acebolada", name:"Calabresa Acebolada", desc:"400g", price:30}
+  ]},
+
+  { id:"adicionais", name:"Adicionais", items:[
+    {id:"add-maionese", name:"Maionese Caseira (sachê)", sub:"Para lanches e hot dog's", price:2},
+    {id:"add-salsicha", name:"Salsicha Perdigão (unid.)", sub:"Para lanches e hot dog's", price:2},
+    {id:"add-cheddar", name:"Cheddar Cremoso", sub:"Para porções e açaí", price:6},
+    {id:"add-catupiry", name:"Catupiry Original", sub:"Para porções e açaí", price:6}
+  ]},
+
+  { id:"acai", name:"Açaí no Copo", note:"Escreva na observação do pedido os 3 adicionais grátis, senão serão cobrados por item.", items:[
+    {id:"acai-300", name:"Açaí 300ml", price:20},
+    {id:"acai-500", name:"Açaí 500ml", price:25},
+    {id:"acai-puro-300", name:"Açaí Puro 300ml", price:22},
+    {id:"acai-puro-500", name:"Açaí Puro 500ml", price:27}
+  ]},
+
+  { id:"sobremesas", name:"Sobremesas", items:[
+    {id:"sob-mini-morango", name:"Mini Escondidinho de Morango", desc:"Brigadeiro de ninho, morango e chantilly.", price:15},
+    {id:"sob-trio-sabores", name:"Trio de Sabores", desc:"Brigadeiro de ninho, brigadeiro de chocolate, Nutella, morango e chantilly.", price:15},
+    {id:"sob-mini-nutella", name:"Mini Escondidinho de Nutella", desc:"Brigadeiro de ninho, creme de Nutella e chantilly.", price:20},
+    {id:"sob-mini-duo", name:"Mini Duo Premium", desc:"Brigadeiro de chocolate, morango, creme de Nutella com amendoim.", price:20},
+    {id:"sob-pet-gateau", name:"Pet Gateau", desc:"Morango, Nutella, sorvete de creme, 1 bolo Pet Gateau e calda de chocolate.", price:30, esgotado:true},
+    {id:"sob-duo-premium", name:"Duo Premium", desc:"Brigadeiro de chocolate, Nutella, amendoim, morango.", price:30},
+    {id:"sob-brigadeiro-gelado", name:"Brigadeiro Gelado", desc:"Brigadeiro, sorvete de creme, calda de chocolate, granulado e chantilly.", price:23},
+    {id:"sob-escond-morango", name:"Escondidinho de Morango", desc:"Brigadeiro de ninho, morango em cubos e chantilly.", price:25},
+    {id:"sob-escond-nutella", name:"Escondidinho de Nutella", desc:"Brigadeiro de ninho, Nutella e chantilly.", price:25},
+    {id:"sob-escond-morango-nutella", name:"Escondidinho Morango com Nutella", desc:"Brigadeiro de ninho, Nutella, morango e chantilly.", price:30}
+  ]},
+
+  { id:"bebidas", name:"Bebidas", items:[
+    {id:"beb-suco-laranja", name:"Suco de Laranja Natural", desc:"Copo ou garrafinha", price:12},
+    {id:"beb-suco-limao", name:"Suco de Limão Natural", desc:"Copo ou garrafinha", price:12},
+    {id:"beb-suco-maracuja", name:"Suco de Maracujá Natural", desc:"Copo ou garrafinha", price:12, esgotado:true},
+    {id:"beb-agua-sem-gas", name:"Água sem Gás", desc:"500ml, garrafinha", price:5},
+    {id:"beb-agua-com-gas", name:"Água com Gás", desc:"Garrafinha", price:5},
+    {id:"beb-refri-lata", name:"Refrigerante Lata", desc:"350ml", price:6, ficticio:true},
+    {id:"beb-refri-600", name:"Refrigerante 600ml", price:9, ficticio:true},
+    {id:"beb-refri-15l", name:"Refrigerante 1,5 Litro", price:12, ficticio:true},
+    {id:"beb-refri-2l", name:"Refrigerante 2 Litros", price:15, ficticio:true},
+    {id:"beb-cerveja-lata", name:"Cerveja Lata", desc:"350ml", price:8, ficticio:true},
+    {id:"beb-cerveja-garrafa", name:"Cerveja Garrafa", desc:"600ml ou 330ml", price:14, ficticio:true},
+    {id:"beb-monster", name:"Energético Monster", desc:"473ml", price:15},
+    {id:"beb-redbull", name:"Energético Red Bull", desc:"250ml", price:15}
+  ]}
+];
+
+// ─────────────────────────────────────────────────────────────
+// ÍNDICE DE ITENS (para resolver refs e para o admin)
+const ITEM_INDEX = {};
+DATA.forEach(cat => {
+  if(cat.id === "mais-pedidos") return;
+  cat.items.forEach(it => { ITEM_INDEX[it.id] = it; });
+});
+
+function resolveItem(entry){
+  return entry.ref ? ITEM_INDEX[entry.ref] : entry;
+}
+
+function money(n){ return "R$ " + n.toFixed(2).replace(".", ","); }
+
+// ─────────────────────────────────────────────────────────────
+// ESTADO + PREÇOS CUSTOMIZADOS (persistidos em localStorage)
+let _estado = {
+  pausaAtiva: false,
+  pausaMsg: "",
+  taxaEntrega: 6,
+  promoAtiva: false,
+  promoTitulo: "Promoção da Casa",
+  promoDesc: ""
+};
+let _precosCustom = {};
+
+function carregarEstado(){
+  try{ _estado = Object.assign(_estado, JSON.parse(localStorage.getItem("centerburguer_estado") || "{}")); }catch(e){}
+  try{ _precosCustom = JSON.parse(localStorage.getItem("centerburguer_precos") || "{}"); }catch(e){}
+}
+
+function persistirEstado(){
+  localStorage.setItem("centerburguer_estado", JSON.stringify(_estado));
+  localStorage.setItem("centerburguer_precos", JSON.stringify(_precosCustom));
+}
+
+function precoAtual(id, precoBase){
+  return _precosCustom[id] !== undefined ? _precosCustom[id] : precoBase;
+}
+
+// ─────────────────────────────────────────────────────────────
+// STATUS ABERTO/FECHADO — Quarta(3) a Domingo(0), 17h às 23h
+function renderStatus(){
+  const pill = document.getElementById("statusPill");
+  const text = document.getElementById("statusText");
+
+  if(_estado.pausaAtiva){
+    pill.classList.add("fechado");
+    text.textContent = _estado.pausaMsg ? _estado.pausaMsg : "Fechado no momento";
+    return;
+  }
+
+  const now = new Date();
+  const day = now.getDay(); // 0=domingo ... 6=sábado
+  const minutes = now.getHours() * 60 + now.getMinutes();
+  const diaAberto = [0,3,4,5,6].includes(day);
+  const dentroHorario = minutes >= 17*60 && minutes < 23*60;
+  const isOpen = diaAberto && dentroHorario;
+
+  pill.classList.toggle("fechado", !isOpen);
+  text.textContent = isOpen ? "Aberto agora" : "Fechado agora";
+}
+
+function renderPromo(){
+  const banner = document.getElementById("promoBanner");
+  banner.classList.toggle("show", !!_estado.promoAtiva);
+  document.getElementById("promoTitulo").textContent = _estado.promoTitulo || "";
+  document.getElementById("promoDesc").textContent = _estado.promoDesc || "";
+}
+
+function renderTaxaEntrega(){
+  const info = document.getElementById("taxaEntregaInfo");
+  const taxa = Number(_estado.taxaEntrega) || 0;
+  info.textContent = "Taxa de entrega: " + money(taxa);
+}
+
+// ─────────────────────────────────────────────────────────────
+// RENDER DO CARDÁPIO
+let categoriaAtiva = "mais-pedidos";
+
+function itemRowHTML(entry){
+  const item = resolveItem(entry);
+  if(!item) return "";
+  const preco = precoAtual(item.id, item.price);
+  const tags = [];
+  if(item.ficticio) tags.push('<span class="tag ficticio">valor fictício</span>');
+  if(item.esgotado) tags.push('<span class="tag esgotado">esgotado</span>');
+  return `
+    <div class="item">
+      <div>
+        <div class="nome">${item.name}</div>
+        ${item.desc ? `<div class="desc">${item.desc}</div>` : ""}
+        ${item.sub ? `<div class="sub">${item.sub}</div>` : ""}
+        ${tags.join("")}
+      </div>
+      <div class="preco">${money(preco)}</div>
+    </div>
+  `;
+}
+
+function renderNav(){
+  const nav = document.getElementById("navCategorias");
+  nav.innerHTML = DATA.map(cat => `
+    <button data-target="${cat.id}" class="${cat.id === categoriaAtiva ? "ativa" : ""}">${cat.name}</button>
+  `).join("");
+
+  nav.querySelectorAll("button").forEach(botao => {
+    botao.addEventListener("click", () => {
+      categoriaAtiva = botao.dataset.target;
+      renderNav();
+      renderMain();
+      const secaoAlvo = document.getElementById(categoriaAtiva);
+      botao.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      if(secaoAlvo) secaoAlvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+}
+
+function renderMain(){
+  const main = document.getElementById("main");
+  main.innerHTML = DATA.map(cat => `
+    <section class="categoria ${cat.id === categoriaAtiva ? "ativa" : ""}" id="${cat.id}">
+      <h2>${cat.name}</h2>
+      ${cat.note ? `<div class="obs-categoria">${cat.note}</div>` : ""}
+      ${cat.items.map(itemRowHTML).join("")}
+    </section>
+  `).join("");
+}
+
+function render(){
+  renderNav();
+  renderMain();
+  renderStatus();
+  renderPromo();
+  renderTaxaEntrega();
+}
+
+// ─────────────────────────────────────────────────────────────
+// TOAST
+let _toastTimeout;
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(_toastTimeout);
+  _toastTimeout = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+// ─────────────────────────────────────────────────────────────
+// MODAIS
+function openModal(name){ document.getElementById("modal-" + name).classList.add("open"); }
+function closeModal(name){ document.getElementById("modal-" + name).classList.remove("open"); }
+
+// ─────────────────────────────────────────────────────────────
+// ADMIN
+let _modoAdmin = false;
+
+function openAdminLogin(){ openModal("admin-login"); }
+
+function tentarLoginAdmin(){
+  const senha = document.getElementById("adminSenha").value;
+  if(senha === ADMIN_SENHA){
+    closeModal("admin-login");
+    document.getElementById("adminSenha").value = "";
+    _modoAdmin = true;
+    abrirPainelAdmin();
+  } else {
+    toast("Senha incorreta");
+  }
+}
+
+function sairAdmin(){
+  _modoAdmin = false;
+  closeModal("admin-painel");
+}
+
+function abrirPainelAdmin(){
+  document.getElementById("adminPausa").checked = _estado.pausaAtiva;
+  document.getElementById("adminPausaMsg").value = _estado.pausaMsg;
+  document.getElementById("adminTaxaEntrega").value = _estado.taxaEntrega;
+  document.getElementById("adminPromoAtiva").checked = _estado.promoAtiva;
+  document.getElementById("adminPromoTitulo").value = _estado.promoTitulo;
+  document.getElementById("adminPromoDesc").value = _estado.promoDesc;
+
+  const list = document.getElementById("adminPrecosList");
+  let html = "";
+  DATA.forEach(cat => {
+    if(cat.id === "mais-pedidos") return;
+    html += `<div class="admin-group-title">${cat.name}</div>`;
+    cat.items.forEach(it => {
+      const preco = precoAtual(it.id, it.price);
+      html += `<div class="admin-price-row"><span class="nm">${it.name}</span><input type="number" step="0.01" value="${preco}" onchange="alterarPreco('${it.id}', this.value)"></div>`;
+    });
+  });
+  list.innerHTML = html;
+
+  openModal("admin-painel");
+}
+
+function alterarPreco(id, valor){
+  const n = parseFloat(valor);
+  if(!isNaN(n) && n >= 0){
+    _precosCustom[id] = n;
+    persistirEstado();
+    renderMain();
+    toast("Preço atualizado");
+  }
+}
+
+function salvarEstado(){
+  _estado.pausaAtiva = document.getElementById("adminPausa").checked;
+  _estado.pausaMsg = document.getElementById("adminPausaMsg").value;
+  const taxa = parseFloat(document.getElementById("adminTaxaEntrega").value);
+  _estado.taxaEntrega = isNaN(taxa) || taxa < 0 ? 0 : taxa;
+  _estado.promoAtiva = document.getElementById("adminPromoAtiva").checked;
+  _estado.promoTitulo = document.getElementById("adminPromoTitulo").value || "Promoção da Casa";
+  _estado.promoDesc = document.getElementById("adminPromoDesc").value || "";
+
+  persistirEstado();
+  renderStatus();
+  renderPromo();
+  renderTaxaEntrega();
+  toast("Alterações salvas");
+}
+
+// ─────────────────────────────────────────────────────────────
+// INICIALIZAÇÃO
+carregarEstado();
+render();
+setInterval(renderStatus, 60000);
+</script>
+
+</body>
+</html>
