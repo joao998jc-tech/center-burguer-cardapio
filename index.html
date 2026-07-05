@@ -34,7 +34,7 @@
     background: var(--preto);
     color: var(--creme);
     font-family: 'Poppins', sans-serif;
-    padding-bottom: 40px;
+    padding-bottom: 90px;
   }
 
   h1, h2, h3, .titulo-stencil{
@@ -255,6 +255,8 @@
     align-items: flex-start;
   }
 
+  .item .item-main{ min-width: 0; flex: 1; }
+
   .item .nome{
     font-weight: 600;
     color: var(--branco);
@@ -297,13 +299,38 @@
     color: #ccc;
   }
 
-  .item .preco{
+  .item-side{
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+  }
+
+  .item .preco{
     font-family: 'Anton', sans-serif;
     color: var(--dourado);
     font-size: 1.05rem;
     white-space: nowrap;
     text-align: right;
+  }
+
+  .add-btn{
+    background: rgba(244,236,216,0.08);
+    border: 1px solid var(--dourado);
+    color: var(--creme);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .add-btn:hover{ background: var(--vermelho); border-color: var(--vermelho); color: #fff; }
+
+  .add-btn:disabled{
+    background: none; border-color: #444; color: #666; cursor: not-allowed;
   }
 
   /* ===== AÇAÍ — TEMA ROXO ===== */
@@ -315,6 +342,7 @@
   #acai .item .nome{ color: #fff; }
   #acai .item .desc{ color: rgba(244,236,216,0.75); }
   #acai .item .preco{ color: var(--dourado-claro); }
+  #acai .add-btn{ border-color: rgba(244,236,216,0.5); }
   #acai h2{ border-left-color: var(--acai-2); }
   #acai .obs-categoria{ color: #c9a3e6; }
 
@@ -360,7 +388,20 @@
 
   .btn-lojista:hover{ border-color: var(--dourado); color: var(--dourado); }
 
-  /* ===== MODAIS (ADMIN) ===== */
+  /* ===== CART FAB ===== */
+  .cart-fab{
+    position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 60;
+    max-width: 688px; margin: 0 auto;
+    background: var(--vermelho); color: #fff; border: none; border-radius: 14px;
+    padding: 14px 18px; display: none; align-items: center; justify-content: space-between;
+    font-weight: 800; font-size: 1rem; box-shadow: 0 12px 26px -10px rgba(0,0,0,0.6);
+    cursor: pointer;
+  }
+  .cart-fab.show{ display: flex; }
+  .cart-fab.pulse{ animation: cart-pulse 0.35s ease; }
+  @keyframes cart-pulse{ 0%,100%{ transform: scale(1); } 45%{ transform: scale(1.04); } }
+
+  /* ===== MODAIS ===== */
   .modal-overlay{
     position: fixed; inset: 0;
     background: rgba(0,0,0,0.65);
@@ -419,7 +460,7 @@
 
   .field-label:first-child{ margin-top: 0; }
 
-  .field-input{
+  .field-input, .field-textarea{
     width: 100%;
     background: var(--preto);
     border: 1px solid #2a2419;
@@ -429,6 +470,16 @@
     font-size: 0.95rem;
     font-family: 'Poppins', sans-serif;
   }
+
+  .field-textarea{ min-height: 64px; resize: vertical; }
+
+  .chip-row{ display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip{
+    border: 1px solid #2a2419; background: var(--preto); border-radius: 10px;
+    padding: 12px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+    color: var(--creme); flex: 1; text-align: center; min-width: 120px;
+  }
+  .chip.selected{ background: rgba(179,40,45,0.2); border-color: var(--vermelho); color: var(--dourado-claro); }
 
   .btn-primary{
     width: 100%;
@@ -442,6 +493,8 @@
     cursor: pointer;
     margin-top: 16px;
   }
+
+  .btn-primary:disabled{ background: #2a2419; color: #6a6259; cursor: not-allowed; }
 
   .btn-secondary{
     width: 100%;
@@ -494,6 +547,38 @@
     border-radius: 6px; padding: 6px 8px; font-size: 0.85rem;
   }
 
+  /* ===== CARRINHO ===== */
+  .cart-items{ display: flex; flex-direction: column; gap: 0; }
+  .cart-empty{ text-align: center; color: var(--cinza); padding: 40px 0; font-size: 0.95rem; }
+  .cart-empty .ic{ font-size: 2rem; display: block; margin-bottom: 8px; }
+  .cart-line{ display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; border-top: 1px solid #2a2419; }
+  .cart-line:first-child{ border-top: none; }
+  .cart-line-name{ font-weight: 700; font-size: 1rem; color: var(--branco); }
+  .cart-line-detail{ font-size: 0.8rem; color: var(--cinza); }
+  .cart-line-custom{ font-size: 0.75rem; color: var(--dourado); margin-top: 2px; }
+  .cart-line-custom.removed{ color: var(--vermelho); }
+  .cart-line-price{ font-weight: 800; color: var(--dourado); white-space: nowrap; }
+  .cart-line-controls{ display: flex; align-items: center; gap: 8px; }
+  .qty-btn{
+    width: 30px; height: 30px; border-radius: 8px; border: 1px solid #2a2419;
+    background: var(--preto); color: var(--creme); cursor: pointer; font-weight: 800; font-size: 1rem;
+  }
+  .cart-line-remove{ background: none; border: none; color: var(--vermelho); font-size: 0.75rem; font-weight: 700; cursor: pointer; padding: 4px 0; margin-top: 4px; }
+  .cart-footer{ border-top: 1px solid #2a2419; padding: 16px 18px; }
+  .cart-total-row{ display: flex; justify-content: space-between; font-weight: 800; font-size: 1.15rem; }
+  .cart-total-row span:last-child{ color: var(--dourado); }
+
+  /* ===== PERSONALIZAR (ingredientes) ===== */
+  .ing-row{ display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+  .ing-chip{
+    border: 1px solid #2a2419; background: var(--preto); border-radius: 20px;
+    padding: 8px 14px; font-size: 0.85rem; font-weight: 600; cursor: pointer; color: var(--creme);
+  }
+  .ing-chip.removed{ background: rgba(179,40,45,0.15); border-color: var(--vermelho); color: var(--vermelho); text-decoration: line-through; }
+
+  .pix-box{ background: var(--preto); border: 1px dashed var(--dourado); border-radius: 10px; padding: 14px; text-align: center; margin-top: 10px; }
+  .pix-box code{ display: block; font-size: 1.05rem; margin: 8px 0; color: var(--dourado-claro); word-break: break-all; }
+
   .toast{
     position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
     background: var(--dourado-claro); color: #1a1310; padding: 10px 18px; border-radius: 10px;
@@ -537,6 +622,109 @@
   <br>
   <button type="button" class="btn-lojista" onclick="openAdminLogin()">🔒 Área do lojista</button>
 </footer>
+
+<!-- CART FAB -->
+<button type="button" class="cart-fab" id="cartFab" onclick="openModal('cart')">
+  <span id="cartFabLabel">🛒 0 itens</span>
+  <span id="cartFabTotal">R$ 0,00</span>
+</button>
+
+<!-- MODAL: CARRINHO -->
+<div class="modal-overlay" id="modal-cart" onclick="if(event.target===this) closeModal('cart')">
+  <div class="modal">
+    <div class="modal-header"><h3>🛒 Meu pedido</h3><button class="modal-close" onclick="closeModal('cart')">✕</button></div>
+    <div class="modal-body">
+      <div class="cart-items" id="cartItemsList"></div>
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total-row"><span>Total</span><span id="cartTotalValue">R$ 0,00</span></div>
+      <button type="button" class="btn-primary" onclick="handleFinalizarPedido()">Finalizar pedido</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SUGESTÃO DE BEBIDA -->
+<div class="modal-overlay" id="modal-add-drink" onclick="if(event.target===this) closeModal('add-drink')">
+  <div class="modal">
+    <div class="modal-header"><h3>🥤 Que tal uma bebida?</h3><button class="modal-close" onclick="closeModal('add-drink')">✕</button></div>
+    <div class="modal-body">
+      <p class="note">Vi que seu pedido ainda não tem bebida. Quer adicionar alguma?</p>
+      <button type="button" class="btn-primary" onclick="irParaBebidas()">Sim, quero adicionar</button>
+      <button type="button" class="btn-secondary" onclick="pularBebida()">Não, finalizar sem bebida</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CHECKOUT -->
+<div class="modal-overlay" id="modal-checkout" onclick="if(event.target===this) closeModal('checkout')">
+  <div class="modal">
+    <div class="modal-header"><h3>📋 Finalizar pedido</h3><button class="modal-close" onclick="closeModal('checkout')">✕</button></div>
+    <div class="modal-body">
+      <label class="field-label">Seu nome</label>
+      <input class="field-input" id="chkNome" type="text" placeholder="Como podemos te chamar?" oninput="updateCheckoutBtn()">
+
+      <label class="field-label">Retirada ou entrega?</label>
+      <div class="chip-row">
+        <div class="chip selected" id="chipRetirada" onclick="setTipoEntrega('retirada')">🏃 Retirar no local</div>
+        <div class="chip" id="chipEntrega" onclick="setTipoEntrega('entrega')">🛵 Entrega</div>
+      </div>
+      <div id="taxaEntregaInfoChk" class="note" style="display:none;">🛵 Taxa de entrega: <b id="taxaEntregaValorChk">R$ 0,00</b></div>
+      <div id="wrapEndereco" style="display:none;">
+        <label class="field-label">Endereço completo</label>
+        <textarea class="field-textarea" id="chkEndereco" placeholder="Rua, número, bairro, complemento" oninput="updateCheckoutBtn()"></textarea>
+      </div>
+
+      <label class="field-label">Forma de pagamento</label>
+      <div class="chip-row">
+        <div class="chip" data-pag="Dinheiro" onclick="setPagamento('Dinheiro', this)">💵 Dinheiro</div>
+        <div class="chip" data-pag="Cartão" onclick="setPagamento('Cartão', this)">💳 Cartão</div>
+        <div class="chip" data-pag="Pix" onclick="setPagamento('Pix', this)">💸 Pix</div>
+      </div>
+      <div id="wrapTroco" style="display:none;">
+        <label class="field-label">Troco para quanto?</label>
+        <input class="field-input" id="chkTroco" type="text" placeholder="Ex: 50,00 (ou deixe em branco se não precisar)">
+      </div>
+
+      <label class="field-label">Observações (opcional)</label>
+      <textarea class="field-textarea" id="chkObs" placeholder="Ex: sem cebola, campainha quebrada, etc."></textarea>
+
+      <div class="cart-total-row" style="margin-top:16px;"><span>Total</span><span id="checkoutTotalValue">R$ 0,00</span></div>
+      <button type="button" class="btn-primary" id="btnEnviarPedido" disabled onclick="finalizarPedido()">Enviar pedido pelo WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PERSONALIZAR ITEM -->
+<div class="modal-overlay" id="modal-customize" onclick="if(event.target===this) closeModal('customize')">
+  <div class="modal">
+    <div class="modal-header"><h3 id="custTitle">🍔 Personalizar</h3><button class="modal-close" onclick="closeModal('customize')">✕</button></div>
+    <div class="modal-body">
+      <div id="custIngWrap">
+        <label class="field-label">Quer tirar algum ingrediente?</label>
+        <div class="ing-row" id="custIngList"></div>
+        <p class="note">Toque em um ingrediente para removê-lo.</p>
+      </div>
+      <label class="field-label">Alguma observação?</label>
+      <textarea class="field-textarea" id="custObs" placeholder="Ex: ponto da carne, sem cebola, etc."></textarea>
+      <button type="button" class="btn-primary" onclick="confirmCustomize()">Adicionar ao carrinho</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PIX -->
+<div class="modal-overlay" id="modal-pix" onclick="if(event.target===this) closeModal('pix')">
+  <div class="modal">
+    <div class="modal-header"><h3>💸 Pagar com Pix</h3><button class="modal-close" onclick="closeModal('pix')">✕</button></div>
+    <div class="modal-body">
+      <div class="pix-box">
+        <span style="font-size:0.8rem;color:var(--cinza);">Chave Pix (telefone)</span>
+        <code id="pixKey">15997851062</code>
+        <button type="button" class="btn-secondary" style="margin-top:0;" onclick="copiarPix()">Copiar chave</button>
+      </div>
+      <p class="note">⚠️ Confirme a chave Pix definitiva com a loja. Envie o comprovante junto com a confirmação do pedido no WhatsApp.</p>
+    </div>
+  </div>
+</div>
 
 <!-- MODAL: LOGIN ADMIN -->
 <div class="modal-overlay" id="modal-admin-login" onclick="if(event.target===this) closeModal('admin-login')">
@@ -714,19 +902,37 @@ const DATA = [
   ]}
 ];
 
+// Categorias em que "+ Adicionar" abre a personalização (remover ingrediente + observação)
+const CUSTOMIZABLE_CATS = ["especiais","gourmet","smash","tradicionais","hotdogs"];
+
 // ─────────────────────────────────────────────────────────────
-// ÍNDICE DE ITENS (para resolver refs e para o admin)
+// ÍNDICE DE ITENS (para resolver refs, admin e carrinho)
 const ITEM_INDEX = {};
 DATA.forEach(cat => {
   if(cat.id === "mais-pedidos") return;
-  cat.items.forEach(it => { ITEM_INDEX[it.id] = it; });
+  cat.items.forEach(it => { ITEM_INDEX[it.id] = { item: it, catId: cat.id }; });
 });
 
 function resolveItem(entry){
-  return entry.ref ? ITEM_INDEX[entry.ref] : entry;
+  return entry.ref ? ITEM_INDEX[entry.ref].item : entry;
 }
 
 function money(n){ return "R$ " + n.toFixed(2).replace(".", ","); }
+
+// ─────────────────────────────────────────────────────────────
+// PERSONALIZAÇÃO — extrai ingredientes removíveis da descrição
+const BASES_FIXAS = new Set(["pão", "pão brioche", "pão de brioche", "baguete"]);
+function parseIngredientes(desc){
+  if(!desc) return [];
+  let d = desc.trim();
+  if(d.endsWith(".")) d = d.slice(0, -1);
+  const idx = d.lastIndexOf(" e ");
+  const normalized = idx === -1 ? d : d.slice(0, idx) + ", " + d.slice(idx + 3);
+  return normalized.split(",").map(s => s.trim()).filter(Boolean);
+}
+function ingredientesRemoviveis(desc){
+  return parseIngredientes(desc).filter(ing => !BASES_FIXAS.has(ing.toLowerCase()));
+}
 
 // ─────────────────────────────────────────────────────────────
 // ESTADO + PREÇOS CUSTOMIZADOS (persistidos em localStorage)
@@ -739,6 +945,7 @@ let _estado = {
   promoDesc: ""
 };
 let _precosCustom = {};
+let cart = [];
 
 function carregarEstado(){
   try{ _estado = Object.assign(_estado, JSON.parse(localStorage.getItem("centerburguer_estado") || "{}")); }catch(e){}
@@ -767,7 +974,7 @@ function renderStatus(){
   }
 
   const now = new Date();
-  const day = now.getDay(); // 0=domingo ... 6=sábado
+  const day = now.getDay();
   const minutes = now.getHours() * 60 + now.getMinutes();
   const diaAberto = [0,3,4,5,6].includes(day);
   const dentroHorario = minutes >= 17*60 && minutes < 23*60;
@@ -794,22 +1001,33 @@ function renderTaxaEntrega(){
 // RENDER DO CARDÁPIO
 let categoriaAtiva = "mais-pedidos";
 
-function itemRowHTML(entry){
+function itemRowHTML(entry, catId){
   const item = resolveItem(entry);
   if(!item) return "";
+  const realCatId = entry.ref ? ITEM_INDEX[entry.ref].catId : catId;
   const preco = precoAtual(item.id, item.price);
   const tags = [];
   if(item.ficticio) tags.push('<span class="tag ficticio">valor fictício</span>');
   if(item.esgotado) tags.push('<span class="tag esgotado">esgotado</span>');
+
+  const customizable = CUSTOMIZABLE_CATS.includes(realCatId);
+  const action = customizable ? `openCustomize('${item.id}')` : `addToCart('${item.id}')`;
+  const botao = item.esgotado
+    ? `<button class="add-btn" disabled>Esgotado</button>`
+    : `<button class="add-btn" onclick="${action}">+ Adicionar</button>`;
+
   return `
     <div class="item">
-      <div>
+      <div class="item-main">
         <div class="nome">${item.name}</div>
         ${item.desc ? `<div class="desc">${item.desc}</div>` : ""}
         ${item.sub ? `<div class="sub">${item.sub}</div>` : ""}
         ${tags.join("")}
       </div>
-      <div class="preco">${money(preco)}</div>
+      <div class="item-side">
+        <div class="preco">${money(preco)}</div>
+        ${botao}
+      </div>
     </div>
   `;
 }
@@ -838,7 +1056,7 @@ function renderMain(){
     <section class="categoria ${cat.id === categoriaAtiva ? "ativa" : ""}" id="${cat.id}">
       <h2>${cat.name}</h2>
       ${cat.note ? `<div class="obs-categoria">${cat.note}</div>` : ""}
-      ${cat.items.map(itemRowHTML).join("")}
+      ${cat.items.map(it => itemRowHTML(it, cat.id)).join("")}
     </section>
   `).join("");
 }
@@ -864,8 +1082,240 @@ function toast(msg){
 
 // ─────────────────────────────────────────────────────────────
 // MODAIS
-function openModal(name){ document.getElementById("modal-" + name).classList.add("open"); }
+function openModal(name){
+  document.getElementById("modal-" + name).classList.add("open");
+  if(name === "checkout"){ updateCheckoutBtn(); }
+}
 function closeModal(name){ document.getElementById("modal-" + name).classList.remove("open"); }
+
+// ─────────────────────────────────────────────────────────────
+// CARRINHO
+function cartTotal(){ return cart.reduce((s,c) => s + c.price * c.qty, 0); }
+function cartCount(){ return cart.reduce((s,c) => s + c.qty, 0); }
+
+function addToCart(id){
+  const meta = ITEM_INDEX[id];
+  if(!meta) return;
+  const preco = precoAtual(id, meta.item.price);
+  addToCartCustom(id, meta.item.name, preco, [], "");
+}
+
+function addToCartCustom(id, name, price, removed, obs){
+  removed = removed || [];
+  obs = (obs || "").trim();
+  const uid = [id, removed.join("|"), obs].join("::");
+  const existing = cart.find(c => c.uid === uid);
+  if(existing){ existing.qty++; }
+  else{ cart.push({ uid, id, name, price, qty:1, removed, obs }); }
+  updateCartUI();
+  pulseCartFab();
+  toast(`${name} adicionado! 🛒`);
+}
+
+function changeQty(uid, delta){
+  const line = cart.find(c => c.uid === uid);
+  if(!line) return;
+  line.qty += delta;
+  if(line.qty <= 0) cart = cart.filter(c => c.uid !== uid);
+  updateCartUI();
+}
+
+function removeLine(uid){
+  cart = cart.filter(c => c.uid !== uid);
+  updateCartUI();
+}
+
+function updateCartUI(){
+  const count = cartCount();
+  const total = cartTotal();
+
+  const fab = document.getElementById("cartFab");
+  fab.classList.toggle("show", count > 0);
+  document.getElementById("cartFabLabel").textContent = `🛒 ${count} ${count===1?"item":"itens"}`;
+  document.getElementById("cartFabTotal").textContent = money(total);
+
+  const list = document.getElementById("cartItemsList");
+  const footer = document.getElementById("cartFooter");
+  if(cart.length === 0){
+    list.innerHTML = `<div class="cart-empty"><span class="ic">🛒</span>Seu carrinho está vazio.</div>`;
+    footer.style.display = "none";
+  } else {
+    list.innerHTML = cart.map(c => `
+      <div class="cart-line">
+        <div>
+          <div class="cart-line-name">${c.name}</div>
+          <div class="cart-line-detail">${money(c.price)} cada</div>
+          ${c.removed && c.removed.length ? `<div class="cart-line-custom removed">Sem: ${c.removed.join(", ")}</div>` : ""}
+          ${c.obs ? `<div class="cart-line-custom">Obs: ${c.obs}</div>` : ""}
+          <button class="cart-line-remove" onclick="removeLine('${c.uid}')">🗑 remover</button>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+          <div class="cart-line-price">${money(c.price * c.qty)}</div>
+          <div class="cart-line-controls">
+            <button class="qty-btn" onclick="changeQty('${c.uid}',-1)">−</button>
+            <span>${c.qty}</span>
+            <button class="qty-btn" onclick="changeQty('${c.uid}',1)">+</button>
+          </div>
+        </div>
+      </div>`).join("");
+    footer.style.display = "block";
+  }
+  document.getElementById("cartTotalValue").textContent = money(total);
+}
+
+function pulseCartFab(){
+  const fab = document.getElementById("cartFab");
+  fab.classList.remove("pulse");
+  void fab.offsetWidth;
+  fab.classList.add("pulse");
+}
+
+// ─────────────────────────────────────────────────────────────
+// PERSONALIZAÇÃO (remover ingredientes + observação)
+let _custCtx = null;
+let _custRemovidos = [];
+
+function openCustomize(id){
+  const meta = ITEM_INDEX[id];
+  if(!meta) return;
+  const item = meta.item;
+  const preco = precoAtual(id, item.price);
+  _custCtx = { id, name: item.name, price: preco };
+  _custRemovidos = [];
+  document.getElementById("custTitle").textContent = `🍔 ${item.name}`;
+
+  const ingredientes = ingredientesRemoviveis(item.desc);
+  const wrap = document.getElementById("custIngWrap");
+  const list = document.getElementById("custIngList");
+  if(ingredientes.length){
+    wrap.style.display = "block";
+    list.innerHTML = ingredientes.map(ing => `<span class="ing-chip" data-ing="${ing.replace(/"/g,"&quot;")}" onclick="toggleIngrediente(this)">${ing}</span>`).join("");
+  } else {
+    wrap.style.display = "none";
+    list.innerHTML = "";
+  }
+  document.getElementById("custObs").value = "";
+  openModal("customize");
+}
+
+function toggleIngrediente(el){
+  const ing = el.dataset.ing;
+  el.classList.toggle("removed");
+  if(el.classList.contains("removed")) _custRemovidos.push(ing);
+  else _custRemovidos = _custRemovidos.filter(i => i !== ing);
+}
+
+function confirmCustomize(){
+  if(!_custCtx) return;
+  const obs = document.getElementById("custObs").value.trim();
+  addToCartCustom(_custCtx.id, _custCtx.name, _custCtx.price, [..._custRemovidos], obs);
+  closeModal("customize");
+}
+
+// ─────────────────────────────────────────────────────────────
+// SUGESTÃO DE BEBIDA ANTES DE FINALIZAR
+function cartTemBebida(){ return cart.some(c => c.id.startsWith("beb-")); }
+
+function handleFinalizarPedido(){
+  if(cart.length === 0) return;
+  if(cartTemBebida()) openModal("checkout");
+  else openModal("add-drink");
+}
+
+function irParaBebidas(){
+  closeModal("add-drink");
+  closeModal("cart");
+  categoriaAtiva = "bebidas";
+  renderNav();
+  renderMain();
+  const secao = document.getElementById("bebidas");
+  if(secao) secao.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function pularBebida(){
+  closeModal("add-drink");
+  openModal("checkout");
+}
+
+// ─────────────────────────────────────────────────────────────
+// CHECKOUT
+let _tipoEntrega = "retirada";
+let _pagamento = null;
+
+function taxaEntregaAtual(){ return Number(_estado.taxaEntrega) || 0; }
+function checkoutTotal(){ return cartTotal() + (_tipoEntrega === "entrega" ? taxaEntregaAtual() : 0); }
+
+function updateTaxaEntregaInfoCheckout(){
+  document.getElementById("taxaEntregaValorChk").textContent = money(taxaEntregaAtual());
+  document.getElementById("taxaEntregaInfoChk").style.display = _tipoEntrega === "entrega" ? "block" : "none";
+  document.getElementById("checkoutTotalValue").textContent = money(checkoutTotal());
+}
+
+function setTipoEntrega(tipo){
+  _tipoEntrega = tipo;
+  document.getElementById("chipRetirada").classList.toggle("selected", tipo === "retirada");
+  document.getElementById("chipEntrega").classList.toggle("selected", tipo === "entrega");
+  document.getElementById("wrapEndereco").style.display = tipo === "entrega" ? "block" : "none";
+  updateTaxaEntregaInfoCheckout();
+  updateCheckoutBtn();
+}
+
+function setPagamento(pag, el){
+  _pagamento = pag;
+  document.querySelectorAll("#modal-checkout [data-pag]").forEach(c => c.classList.toggle("selected", c === el));
+  document.getElementById("wrapTroco").style.display = pag === "Dinheiro" ? "block" : "none";
+  if(pag === "Pix") openModal("pix");
+  updateCheckoutBtn();
+}
+
+function updateCheckoutBtn(){
+  const nome = document.getElementById("chkNome").value.trim();
+  const endOk = _tipoEntrega === "retirada" || document.getElementById("chkEndereco").value.trim().length > 0;
+  document.getElementById("btnEnviarPedido").disabled = !(nome.length > 0 && endOk && _pagamento && cart.length > 0);
+  updateTaxaEntregaInfoCheckout();
+}
+
+function finalizarPedido(){
+  const nome = document.getElementById("chkNome").value.trim();
+  const endereco = document.getElementById("chkEndereco").value.trim();
+  const troco = document.getElementById("chkTroco").value.trim();
+  const obs = document.getElementById("chkObs").value.trim();
+  const taxa = _tipoEntrega === "entrega" ? taxaEntregaAtual() : 0;
+
+  let msg = `🍔 *PEDIDO — CENTER BURGUER*\n\n`;
+  msg += `👤 *${nome}*\n\n`;
+  cart.forEach(c => {
+    msg += `${c.qty}x ${c.name} — ${money(c.price * c.qty)}\n`;
+    if(c.removed && c.removed.length) msg += `   _sem: ${c.removed.join(", ")}_\n`;
+    if(c.obs) msg += `   _obs: ${c.obs}_\n`;
+  });
+  if(taxa > 0) msg += `\n🛵 *Taxa de entrega: ${money(taxa)}*\n`;
+  msg += `\n💰 *Total: ${money(cartTotal() + taxa)}*\n\n`;
+  msg += _tipoEntrega === "entrega" ? `🛵 *ENTREGA*\n${endereco}\n\n` : `🏃 *RETIRADA NO LOCAL*\n\n`;
+  msg += `💳 *Pagamento:* ${_pagamento}${_pagamento === "Dinheiro" && troco ? ` (troco para ${troco})` : ""}\n`;
+  if(obs) msg += `\n📝 *Obs:* ${obs}\n`;
+
+  window.open(`https://wa.me/${WHATS}?text=${encodeURIComponent(msg)}`, "_blank");
+
+  closeModal("checkout");
+  closeModal("cart");
+  cart = [];
+  updateCartUI();
+  toast("Pedido enviado! 🎉");
+
+  document.getElementById("chkNome").value = "";
+  document.getElementById("chkEndereco").value = "";
+  document.getElementById("chkTroco").value = "";
+  document.getElementById("chkObs").value = "";
+  _pagamento = null;
+  document.querySelectorAll("#modal-checkout [data-pag]").forEach(c => c.classList.remove("selected"));
+  document.getElementById("wrapTroco").style.display = "none";
+  setTipoEntrega("retirada");
+}
+
+function copiarPix(){
+  navigator.clipboard.writeText(document.getElementById("pixKey").textContent).then(() => toast("Chave Pix copiada!"));
+}
 
 // ─────────────────────────────────────────────────────────────
 // ADMIN
@@ -943,6 +1393,7 @@ function salvarEstado(){
 // INICIALIZAÇÃO
 carregarEstado();
 render();
+updateCartUI();
 setInterval(renderStatus, 60000);
 </script>
 
