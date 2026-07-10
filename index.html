@@ -600,7 +600,7 @@
     <strong>Endereço:</strong> Rua Coronel Ernesto Piedade, 346 — Sarapuí/SP
   </div>
   <div class="taxa-entrega" id="taxaEntregaInfo"></div>
-  <a class="btn-whats" href="https://wa.me/5515997851062" target="_blank" rel="noopener">
+  <a class="btn-whats" href="https://wa.me/5515997851062" target="_blank" rel="noopener" onclick="return bloquearWhatsappDireto(event)">
     📲 Peça pelo WhatsApp
   </a>
 </header>
@@ -768,6 +768,7 @@
       <div class="admin-group-title">Editar preços</div>
       <div id="adminPrecosList"></div>
 
+      <button type="button" class="btn-secondary" onclick="adicionarItemAdmin()">➕ Adicionar novo item</button>
       <button type="button" class="btn-secondary" onclick="sairAdmin()">Sair do modo lojista</button>
     </div>
   </div>
@@ -775,11 +776,30 @@
 
 <div class="toast" id="toast"></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 // ─────────────────────────────────────────────────────────────
 // CONFIG
 const WHATS = "5515997851062";
-const ADMIN_SENHA = "centerburguer2020";
+const ADMIN_SENHA = "1234";
+
+// ─────────────────────────────────────────────────────────────
+// FIREBASE (sincronização do painel do lojista entre aparelhos)
+// Reaproveita o Realtime Database do projeto "Varanda Lanches" com uma
+// chave própria (mesmo padrão usado no cardápio do Espetinho do Ruivo).
+const FIREBASE_CONFIG = {
+  apiKey:      "AIzaSyDIORooIwE87hgWfLMvgxrbrCOKOiR4Yvk",
+  authDomain:  "varanda-lanches-jc998.firebaseapp.com",
+  databaseURL: "https://varanda-lanches-jc998-default-rtdb.firebaseio.com",
+  projectId:   "varanda-lanches-jc998"
+};
+let dbEstadoRef = null, _fbOk = false;
+try {
+  if (typeof firebase !== "undefined" && !firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+  dbEstadoRef = firebase.database().ref("estado_centerburguer");
+  _fbOk = true;
+} catch (e) { console.warn("Firebase não inicializado (rodando só com localStorage):", e); }
 
 // ─────────────────────────────────────────────────────────────
 // DADOS DO CARDÁPIO
@@ -945,20 +965,44 @@ let _estado = {
   promoDesc: ""
 };
 let _precosCustom = {};
+let _esgotadosCustom = [];
+let _disponibilidades = {};
+let _itensCustomPorCategoria = {};
 let cart = [];
 
 function carregarEstado(){
   try{ _estado = Object.assign(_estado, JSON.parse(localStorage.getItem("centerburguer_estado") || "{}")); }catch(e){}
   try{ _precosCustom = JSON.parse(localStorage.getItem("centerburguer_precos") || "{}"); }catch(e){}
+  try{ _esgotadosCustom = JSON.parse(localStorage.getItem("centerburguer_esgotados") || "[]"); }catch(e){}
+  try{ _disponibilidades = JSON.parse(localStorage.getItem("centerburguer_disponibilidades") || "{}"); }catch(e){}
+  try{ _itensCustomPorCategoria = JSON.parse(localStorage.getItem("centerburguer_itensCustom") || "{}"); }catch(e){}
+  aplicarItensCustom();
 }
 
 function persistirEstado(){
   localStorage.setItem("centerburguer_estado", JSON.stringify(_estado));
   localStorage.setItem("centerburguer_precos", JSON.stringify(_precosCustom));
+  localStorage.setItem("centerburguer_esgotados", JSON.stringify(_esgotadosCustom));
+  localStorage.setItem("centerburguer_disponibilidades", JSON.stringify(_disponibilidades));
+  localStorage.setItem("centerburguer_itensCustom", JSON.stringify(_itensCustomPorCategoria));
+  if(typeof _fbOk !== "undefined" && _fbOk && dbEstadoRef){
+    try{ dbEstadoRef.set({ estado:_estado, precos:_precosCustom, esgotados:_esgotadosCustom, disponibilidades:_disponibilidades, itensCustom:_itensCustomPorCategoria }); }catch(e){ console.warn("Falha ao salvar no Firebase:", e); }
+  }
 }
 
 function precoAtual(id, precoBase){
   return _precosCustom[id] !== undefined ? _precosCustom[id] : precoBase;
+}
+
+function aplicarItensCustom(){
+  Object.keys(_itensCustomPorCategoria).forEach(catId => {
+    const cat = DATA.find(c => c.id === catId);
+    if(!cat) return;
+    (_itensCustomPorCategoria[catId] || []).forEach(item => {
+      if(!cat.items.some(it => it.id === item.id)) cat.items.push(item);
+      ITEM_INDEX[item.id] = { item, catId };
+    });
+  });
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -1006,22 +1050,25 @@ function itemRowHTML(entry, catId){
   if(!item) return "";
   const realCatId = entry.ref ? ITEM_INDEX[entry.ref].catId : catId;
   const preco = precoAtual(item.id, item.price);
+  const esgotado = item.esgotado || _esgotadosCustom.includes(item.id);
+  const disponibilidade = _disponibilidades[item.id] || "";
   const tags = [];
   if(item.ficticio) tags.push('<span class="tag ficticio">valor fictício</span>');
-  if(item.esgotado) tags.push('<span class="tag esgotado">esgotado</span>');
+  if(esgotado) tags.push('<span class="tag esgotado">esgotado</span>');
 
   const customizable = CUSTOMIZABLE_CATS.includes(realCatId);
   const action = customizable ? `openCustomize('${item.id}')` : `addToCart('${item.id}')`;
-  const botao = item.esgotado
+  const botao = esgotado
     ? `<button class="add-btn" disabled>Esgotado</button>`
     : `<button class="add-btn" onclick="${action}">+ Adicionar</button>`;
 
   return `
-    <div class="item">
+    <div class="item" data-produto-id="${item.id}">
       <div class="item-main">
         <div class="nome">${item.name}</div>
         ${item.desc ? `<div class="desc">${item.desc}</div>` : ""}
         ${item.sub ? `<div class="sub">${item.sub}</div>` : ""}
+        ${disponibilidade ? `<div class="item-disponibilidade" style="font-size:0.72rem;font-weight:700;color:#c07a00;margin-top:4px;">🗓️ ${disponibilidade}</div>` : ""}
         ${tags.join("")}
       </div>
       <div class="item-side">
@@ -1216,8 +1263,18 @@ function confirmCustomize(){
 // SUGESTÃO DE BEBIDA ANTES DE FINALIZAR
 function cartTemBebida(){ return cart.some(c => c.id.startsWith("beb-")); }
 
+function bloquearWhatsappDireto(event){
+  if(_estado.pausaAtiva){
+    event.preventDefault();
+    toast("🔴 Estamos fechados no momento. Volte quando abrirmos para enviar sua mensagem!");
+    return false;
+  }
+  return true;
+}
+
 function handleFinalizarPedido(){
   if(cart.length === 0) return;
+  if(_estado.pausaAtiva){ toast("🔴 Estamos fechados no momento. Volte quando abrirmos para enviar seu pedido!"); return; }
   if(cartTemBebida()) openModal("checkout");
   else openModal("add-drink");
 }
@@ -1276,6 +1333,7 @@ function updateCheckoutBtn(){
 }
 
 function finalizarPedido(){
+  if(_estado.pausaAtiva){ toast("🔴 Estamos fechados no momento. Não é possível enviar pedidos agora."); return; }
   const nome = document.getElementById("chkNome").value.trim();
   const endereco = document.getElementById("chkEndereco").value.trim();
   const troco = document.getElementById("chkTroco").value.trim();
@@ -1355,12 +1413,56 @@ function abrirPainelAdmin(){
     html += `<div class="admin-group-title">${cat.name}</div>`;
     cat.items.forEach(it => {
       const preco = precoAtual(it.id, it.price);
-      html += `<div class="admin-price-row"><span class="nm">${it.name}</span><input type="number" step="0.01" value="${preco}" onchange="alterarPreco('${it.id}', this.value)"></div>`;
+      const esgotado = it.esgotado || _esgotadosCustom.includes(it.id);
+      html += `<div class="admin-price-row"><span class="nm">${it.name}</span>
+        <input type="number" step="0.01" value="${preco}" onchange="alterarPreco('${it.id}', this.value)">
+        <label style="display:flex;align-items:center;gap:4px;font-size:0.72rem;"><input type="checkbox" ${esgotado?"checked":""} onchange="toggleEsgotadoAdmin('${it.id}', this.checked)">Esgotado</label></div>
+        <div class="admin-price-row"><input class="field-input" placeholder="Disponibilidade (ex: só fim de semana)" value="${_disponibilidades[it.id]||""}" onchange="alterarDisponibilidade('${it.id}', this.value)" style="flex:1;"></div>`;
     });
   });
   list.innerHTML = html;
 
   openModal("admin-painel");
+}
+
+function toggleEsgotadoAdmin(id, checked){
+  if(checked){ if(!_esgotadosCustom.includes(id)) _esgotadosCustom.push(id); }
+  else{ _esgotadosCustom = _esgotadosCustom.filter(x => x !== id); }
+  persistirEstado();
+  renderMain();
+}
+
+function alterarDisponibilidade(id, valor){
+  const v = (valor||"").trim();
+  if(v) _disponibilidades[id] = v; else delete _disponibilidades[id];
+  persistirEstado();
+  renderMain();
+  toast(v ? "Disponibilidade atualizada" : "Disponibilidade removida");
+}
+
+function adicionarItemAdmin(){
+  const cats = DATA.filter(c => c.id !== "mais-pedidos");
+  const opcoes = cats.map((c,i) => `${i+1}) ${c.name}`).join("\n");
+  const escolha = prompt(`Em qual categoria adicionar o item?\n${opcoes}`, "1");
+  if(escolha === null) return;
+  const cat = cats[parseInt(escolha,10)-1];
+  if(!cat){ toast("Categoria inválida"); return; }
+  const nome = prompt("Nome do item:");
+  if(!nome || !nome.trim()) return;
+  const precoStr = prompt("Preço (ex.: 12.50):");
+  const preco = parseFloat((precoStr||"").replace(",", "."));
+  if(isNaN(preco) || preco < 0){ toast("Preço inválido"); return; }
+  const desc = prompt("Descrição (opcional):") || "";
+  const id = "custom-" + Date.now().toString(36);
+  const item = { id, name: nome.trim(), price: preco, desc };
+  cat.items.push(item);
+  ITEM_INDEX[id] = { item, catId: cat.id };
+  if(!_itensCustomPorCategoria[cat.id]) _itensCustomPorCategoria[cat.id] = [];
+  _itensCustomPorCategoria[cat.id].push(item);
+  persistirEstado();
+  renderMain();
+  abrirPainelAdmin();
+  toast("Item adicionado! ✅");
 }
 
 function alterarPreco(id, valor){
@@ -1391,8 +1493,19 @@ function salvarEstado(){
 
 // ─────────────────────────────────────────────────────────────
 // INICIALIZAÇÃO
+function aplicarEstadoRemoto(payload){
+  if(!payload) return;
+  if(payload.estado) _estado = Object.assign(_estado, payload.estado);
+  if(payload.precos) _precosCustom = payload.precos || {};
+  if(payload.esgotados) _esgotadosCustom = payload.esgotados || [];
+  if(payload.disponibilidades) _disponibilidades = payload.disponibilidades || {};
+  if(payload.itensCustom) { _itensCustomPorCategoria = payload.itensCustom || {}; aplicarItensCustom(); }
+  render();
+}
+
 carregarEstado();
 render();
+if(_fbOk && dbEstadoRef){ dbEstadoRef.on("value", snap => aplicarEstadoRemoto(snap.val())); }
 updateCartUI();
 setInterval(renderStatus, 60000);
 </script>
