@@ -380,13 +380,16 @@
     background: none;
     border: 1px solid var(--cinza);
     color: var(--cinza);
-    font-size: 0.72rem;
-    padding: 8px 14px;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 10px;
     border-radius: 20px;
     cursor: pointer;
+    opacity: 0.5;
   }
 
-  .btn-lojista:hover{ border-color: var(--dourado); color: var(--dourado); }
+  .btn-lojista:hover{ opacity: 1; border-color: var(--dourado); color: var(--dourado); }
 
   /* ===== CART FAB ===== */
   .cart-fab{
@@ -620,7 +623,7 @@
   <p>Quarta a Domingo, das 17h às 23h · @centerburguer2020</p>
   <div class="aviso">Página de teste — preços marcados como "valor fictício" ainda serão confirmados com o cliente.</div>
   <br>
-  <button type="button" class="btn-lojista" onclick="openAdminLogin()">🔒 Área do lojista</button>
+  <button type="button" class="btn-lojista" onclick="openAdminLogin()">ADM</button>
 </footer>
 
 <!-- CART FAB -->
